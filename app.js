@@ -21,11 +21,13 @@ calculator.addEventListener('click', function (event){
             currentInput = currentInput + ` ${value}` ;
         }
     } else if (event.target.className === "button equals") {
+        // console.log(currentInput);
+       try {
         currentInput = eval(currentInput).toString();
-    } else {
-        currentInput = 'error'
+      } catch {
+        currentInput = 'Error';
+      }
     }
-
     updateDisplay();
 
 });
